@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosso 1º Mês 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(#ffd6e7, #ffc0cb);
+    overflow-x: hidden;
+    text-align: center;
+    color: #444;
+}
+
+/* Tela carregando */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #ffd6e7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    z-index: 9999;
+}
+
+/* Nome brilhando */
+.brilho {
+    font-size: 40px;
+    color: #ff1493;
+    animation: brilho 1.5s infinite alternate;
+}
+
+@keyframes brilho {
+    from { text-shadow: 0 0 5px #ff69b4; }
+    to { text-shadow: 0 0 20px #ff1493; }
+}
+
+/* Estrelas */
+.estrela {
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    animation: piscar 2s infinite alternate;
+}
+
+@keyframes piscar {
+    from { opacity: 0.2; }
+    to { opacity: 1; }
+}
+
+.login-box {
+    margin-top: 20%;
+}
+
+input {
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    text-align: center;
+}
+
+button {
+    padding: 12px 25px;
+    border-radius: 15px;
+    border: none;
+    background-color: #ff69b4;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff4fa3;
+    transform: scale(1.05);
+}
+
+#conteudo {
+    display: none;
+    padding: 40px;
+}
+
+#contador {
+    font-size: 20px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.coracao {
+    position: fixed;
+    top: -10px;
+    font-size: 24px;
+    animation: cair linear infinite;
+}
+
+@keyframes cair {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="loading">💖 Carregando nosso amor... 💖</div>
+
+<div class="login-box" id="login" style="display:none;">
+    <h2>Digite a senha para entrar 💕</h2>
+    <input type="password" id="senha" placeholder="Senha">
+    <br><br>
+    <button onclick="verificarSenha()">Entrar</button>
+</div>
+
+<div id="conteudo">
+    <h1>Feliz 1º Mês, <span class="brilho">Júlia</span> 💖</h1>
+
+    <div id="contador"></div>
+
+    <p style="max-width:700px; margin:auto; line-height:1.6; font-size:18px;">
+        Júlia, esse primeiro mês ao seu lado já mudou minha vida.
+        Você trouxe luz, alegria e um amor que eu nunca imaginei sentir.
+        Cada segundo ao seu lado vale ouro.
+
+        Eu quero continuar construindo sonhos com você,
+        criando memórias, dividindo sorrisos e enfrentando tudo juntos.
+        Que esse seja apenas o começo da nossa história.
+
+        Você é meu presente mais lindo,
+        minha escolha diária,
+        meu amor verdadeiro.
+
+        Eu te amo infinitamente 💕
+    </p>
+
+    <br><br>
+    <button onclick="explodirCoracoes()">Eu também te amo 💘</button>
+
+    <br><br>
+    <button onclick="mensagemFinal()">Clique aqui para uma surpresa 💌</button>
+</div>
+
+<!-- Música -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+frameborder="0" allow="autoplay"></iframe>
+
+<script>
+
+/* Loading */
+setTimeout(function(){
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("login").style.display = "block";
+}, 3000);
+
+/* Estrelas */
+for(let i=0;i<100;i++){
+    let estrela = document.createElement("div");
+    estrela.classList.add("estrela");
+    estrela.style.left = Math.random()*100+"vw";
+    estrela.style.top = Math.random()*100+"vh";
+    document.body.appendChild(estrela);
+}
+
+/* Login */
+function verificarSenha(){
+    var senha = document.getElementById("senha").value;
+    if(senha === "2201"){
+        document.getElementById("login").style.display="none";
+        document.getElementById("conteudo").style.display="block";
+        iniciarCoracoes();
+        iniciarContador();
+    } else {
+        alert("Senha incorreta 💔");
+    }
+}
+
+/* Corações caindo */
+function iniciarCoracoes(){
+    setInterval(function(){
+        let coracao = document.createElement("div");
+        coracao.classList.add("coracao");
+        coracao.innerHTML="💖";
+        coracao.style.left=Math.random()*100+"vw";
+        coracao.style.animationDuration=(Math.random()*3+2)+"s";
+        document.body.appendChild(coracao);
+        setTimeout(()=>{coracao.remove();},5000);
+    },300);
+}
+
+/* Explosão */
+function explodirCoracoes(){
+    for(let i=0;i<60;i++){
+        let coracao=document.createElement("div");
+        coracao.innerHTML="💘";
+        coracao.style.position="fixed";
+        coracao.style.left=Math.random()*100+"vw";
+        coracao.style.top=Math.random()*100+"vh";
+        coracao.style.fontSize="30px";
+        document.body.appendChild(coracao);
+        setTimeout(()=>{coracao.remove();},2000);
+    }
+}
+
+/* Contador */
+function iniciarContador(){
+    var inicio=new Date("2026-01-22T00:00:00");
+    setInterval(function(){
+        var agora=new Date();
+        var diff=agora-inicio;
+        var dias=Math.floor(diff/(1000*60*60*24));
+        var horas=Math.floor((diff/(1000*60*60))%24);
+        var minutos=Math.floor((diff/(1000*60))%60);
+        var segundos=Math.floor((diff/1000)%60);
+        document.getElementById("contador").innerHTML=
+        "Estamos juntos há: "+dias+" dias, "+horas+" horas, "+minutos+" minutos e "+segundos+" segundos 💞";
+    },1000);
+}
+
+/* Mensagem surpresa */
+function mensagemFinal(){
+    alert("Júlia, você é o amor da minha vida e eu quero um futuro inteiro ao seu lado 💍💖");
+}
+
+</script>
+
+</body>
+  </html>
